@@ -4,7 +4,7 @@ description: Use when implementing any feature, bugfix, refactor or behavior cha
 ---
 # Test-Driven Development
 
-**No production code without a failing test first.** If code was written before its test, delete it and restart from the test. Exceptions (prototypes, generated code, config) need the user's OK.
+**No production code without a failing test first.** If code was written before its test, delete it and restart from the test. No test needed for changes that alter no behavior: typos, comments, formatting, pure renames. Other exceptions (prototypes, generated code, config) need the user's OK.
 
 1. **RED:** one behavior, a clear name, real code (mock only when unavoidable).
 2. **Watch it fail:** it must fail (not error) for the expected reason. If it passes, it's testing existing behavior, so fix the test.
