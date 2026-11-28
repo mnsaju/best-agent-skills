@@ -53,4 +53,4 @@ Left out on purpose: the document skills (docx, pdf, pptx, xlsx) and the art, br
 | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Apache-2.0 |
 
-The full license texts are in `licenses/`. Skills from anthropics/skills also include their own `LICENSE.txt`. The copied skills are unchanged except that `superpowers:` links became `best-skills:` and links to dropped duplicates now point at the kept skill.
+The full license texts are in `licenses/`. Skills from anthropics/skills also include their own `LICENSE.txt`. Each `SKILL.md` was condensed to its essential steps, commands, thresholds and file pointers to save tokens; reference files, scripts and assets are unchanged. Links that said `superpowers:` now say `best-skills:`, and links to dropped duplicates point at the kept skill. The full original `claude-api` guide is in `skills/claude-api/shared/quick-reference.md`.
