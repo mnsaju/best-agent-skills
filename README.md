@@ -39,6 +39,14 @@ cp -R skills/{writing-plans,executing-plans,subagent-driven-development,requesti
 
 Both execution modes share scripts from `subagent-driven-development` and the reviewer prompt from `requesting-code-review`. For workflows that reference `../../agents/`, preserve the repository’s sibling `skills/` and `agents/` layout.
 
+## List active skills
+
+**Claude Code:** `/skills` in a session; `claude plugin list` shows installed plugins and whether each is enabled; `jq .skillOverrides ~/.claude/settings.json` shows hidden skills.
+
+**Codex:** `/skills` (or `$` to pick one) in a session; on disk: `ls ~/.codex/skills .agents/skills`. Disabled ones are the `enabled = false` entries in `~/.codex/config.toml`.
+
+**OpenCode:** ask "what skills do you have?"; on disk: `ls ~/.config/opencode/skills .opencode/skills .claude/skills`.
+
 ## Disable or remove
 
 **Claude Code:** `claude plugin disable best-skills@best-skills` (undo with `enable`; remove with `uninstall`). For one skill, add it to `skillOverrides` in `~/.claude/settings.json`: `"off"` hides it entirely, `"user-invocable-only"` keeps `/name` but stops automatic use.
