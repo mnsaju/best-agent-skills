@@ -1,0 +1,7 @@
+{
+  "name": "best-skills",
+  "description": "One curated set of agentic coding skills from superpowers, agent-skills, anthropics/skills, taste-skill, security-audit and awesome-claude-skills, with duplicates removed",
+  "version": "0.1.0",
+  "license": "MIT AND Apache-2.0",
+  "keywords": ["skills", "tdd", "debugging", "planning", "code-review", "security", "frontend"]
+}

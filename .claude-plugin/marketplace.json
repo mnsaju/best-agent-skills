@@ -1,0 +1,5 @@
+{
+  "name": "best-skills",
+  "owner": { "name": "best-agent-skills" },
+  "plugins": [{ "name": "best-skills", "source": "./", "description": "Curated agentic coding skills" }]
+}
