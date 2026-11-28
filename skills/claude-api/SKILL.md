@@ -1,6 +1,7 @@
 ---
 name: claude-api
 description: Use for code or questions involving the Claude API, Anthropic SDKs, Claude models or pricing; skip when another LLM provider is in use.
+disable-model-invocation: true
 license: Complete terms in LICENSE.txt
 ---
 # Claude API

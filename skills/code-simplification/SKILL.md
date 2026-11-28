@@ -1,6 +1,7 @@
 ---
 name: code-simplification
 description: Use to refactor working code for clarity without changing behavior - after a feature passes tests or when review flags complexity.
+disable-model-invocation: true
 ---
 # Code Simplification
 

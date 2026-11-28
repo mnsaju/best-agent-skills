@@ -32,7 +32,7 @@ Both execution modes share scripts from `subagent-driven-development` and the re
 
 `agents/` has audit subagents (accessibility, security, tests, web performance). The code reviewer is `skills/requesting-code-review/code-reviewer.md`.
 
-`security-audit`, `shipping-and-launch`, `constraint-driven-development` and `doubt-driven-development` load only when you call them (for example `/best-skills:security-audit`), so their descriptions cost nothing in other sessions.
+`security-audit`, `shipping-and-launch`, `constraint-driven-development` and `doubt-driven-development` load only when you call them (for example `/best-skills:security-audit`), so their descriptions cost nothing in other sessions. `claude-api`, `skill-creator` and `code-simplification` are the same: Claude Code already has `claude-api`, `/simplify` and (with a claude.ai account) `skill-creator`, so these copies stay out of the way unless you call them.
 
 ## Duplicates removed
 

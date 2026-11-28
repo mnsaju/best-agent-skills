@@ -1,6 +1,7 @@
 ---
 name: skill-creator
 description: Create, edit and improve skills; run evals, benchmark with variance, optimize a skill's description for triggering. Use when building or refining a skill.
+disable-model-invocation: true
 ---
 # Skill Creator
 Loop: intent → draft → test prompts → run with/without skill → user review → improve → repeat → optimize description → package. Find where the user is and jump in; skip evals if they want to just iterate. Match jargon to the user.
