@@ -9,7 +9,13 @@ claude plugin marketplace add mnsaju/best-agent-skills
 claude plugin install best-skills@best-skills
 ```
 
-Other agents: copy any `skills/<name>/` folder into your agent's skills directory.
+For other agents, copy the skills you use into the same skills directory, preserving folder names. For planning and execution, copy these siblings together (Bash, from the repository root, with `agent_skills_dir` set to your agent’s existing skills directory).
+
+```bash
+cp -R skills/{writing-plans,executing-plans,subagent-driven-development,requesting-code-review,using-git-worktrees,test-driven-development,systematic-debugging,verification-before-completion,finishing-a-development-branch} "$agent_skills_dir/"
+```
+
+Both execution modes share scripts from `subagent-driven-development` and the reviewer prompt from `requesting-code-review`. For workflows that reference `../../agents/`, preserve the repository’s sibling `skills/` and `agents/` layout.
 
 ## What's inside
 
@@ -57,4 +63,4 @@ Left out on purpose: the document skills (docx, pdf, pptx, xlsx) and the art, br
 
 The license texts and notices are in `licenses/`; the Composio notice names the source commit. Skills from anthropics/skills also include their own `LICENSE.txt`.
 
-Changes from the sources: each `SKILL.md` was condensed to its steps, commands, thresholds and file pointers, and some descriptions were reworded so overlapping skills don't trigger together. `superpowers:` links became `best-skills:`, links to dropped skills point at the kept one, and references to slash commands that only exist in the source repos were removed. The two code-reviewer prompts were merged into one (severities Critical / Important / Minor), and `requesting-code-review` now reviews per batch instead of per task. Other reference files, scripts and assets are unchanged. The full original `claude-api` guide is archived in `skills/claude-api/shared/quick-reference.md`.
+Changes from the sources: each `SKILL.md` was condensed to its steps, commands, thresholds and file pointers, and some descriptions were reworded so overlapping skills don't trigger together. `superpowers:` links became `best-skills:`, links to dropped skills point at the kept one, and references to slash commands that only exist in the source repos were removed. The two code-reviewer prompts were merged into one (severities Critical / Important / Minor), and `requesting-code-review` now reviews per batch instead of per task. The full original `claude-api` guide is archived in `skills/claude-api/shared/quick-reference.md`.

@@ -7,8 +7,7 @@ written (plain, category first), never their words, code, pictures or signature 
 
 ## The copy layer
 
-This file holds the rules every page keeps. What the words say and how they sound is the copy layer, read at step 2
-before the first sentence:
+This file holds the rules every page keeps. Use the voice guide when drafting and the other guides only for the issue at hand:
 
 - `copy-voice.md`: the fact sheet from the brief, the voice card, the page's shape from the reader's
   questions, the device budget, the checks. Start here.

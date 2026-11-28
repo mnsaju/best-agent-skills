@@ -9,7 +9,7 @@ If the request already says everything that matters, just do it and say what you
 **Look first:** read the code and context they referenced until you know how it works today and what the change touches. Never ask what the project already answers, and never reopen settled decisions.
 
 **First message:**
-- *If they gave a spec or a detailed ask* (about 200 words): echo it back (what, who, why), add what you found (current state, conflicts, a cheaper path), and invite corrections.
+- *If they gave a spec or a detailed ask* (about 200 words): surface any conflict or cheaper path.
   - If the why is missing, ask one open question.
   - Otherwise ask about the open choice that would most change what gets built, with options, trade-offs and your pick.
   - If nothing is open, propose the short design and ask for approval.
@@ -23,7 +23,7 @@ If the request already says everything that matters, just do it and say what you
 - Make the process calls yourself. Read whether they want to choose the "how": if they talk outcomes, you choose and state it.
 - Ground to cover (don't read it out): what it is, why now, success, goals, non-goals and anti-goals, prior art, current state, details they care about.
 - Do recon (code, files, web) and report what you found.
-- Play back each understood part in 200-300 words, marking what they said versus what you proposed. Ask what's wrong or missing.
+- At the design handoff, briefly recap decisions, assumptions and any open question once.
 - Sketch visuals in text. When the look is theirs to decide, offer the visual companion in a message of its own, once ("Want me to open a browser tab with some mockups?"). If they accept, read `visual-companion.md`.
 - Offer throwaway spikes when they'd teach faster. Spikes skip tests and the plan.
 

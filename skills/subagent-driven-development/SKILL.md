@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Use when executing an implementation plan with independent tasks in this session via a fresh implementer subagent + task review per task.
+description: Execute a high-risk plan or an explicit request for delegated implementation with per-task review.
 ---
 # Subagent-Driven Development
 

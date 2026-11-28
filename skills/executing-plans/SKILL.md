@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: Use when executing an implementation plan inline as the implementer yourself (user chose inline, or no subagent tool) - TDD per task, one final fresh review.
+description: Execute a routine plan inline, or when the user chooses inline execution. TDD per task, one final review.
 ---
 # Executing Plans
 

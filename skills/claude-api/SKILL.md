@@ -4,12 +4,12 @@ description: Use for code or questions involving the Claude API, Anthropic SDKs,
 license: Complete terms in LICENSE.txt
 ---
 # Claude API
-Never answer API questions from memory. Read the topical file below for the task; `shared/quick-reference.md` (large, the archived full guide) only when no topical file covers it.
+Start with the matching command or topic below. Consult SDK files only when the task needs language-specific code.
 
 ## Rules
 - Non-Anthropic markers in the target (`openai`, `langchain_openai`, `gpt-*`, provider-neutral request) → stop and ask; never inject Anthropic calls into that file.
 - Code uses the official SDK for the language; raw HTTP only if asked, a shell project, or no SDK. Never mix, never OpenAI-compatible shims.
-- Never guess SDK names/signatures: use `{lang}/claude-api/*.md`. Fetch/clone fails → write from those tables, don't retry.
+- Verify SDK signatures against the language guide. If offline, use the bundled examples and check the code locally.
 
 ## Defaults
 - Model `claude-opus-5-5` unless the user names another. Adaptive thinking `thinking: {type: "adaptive"}`.
@@ -32,9 +32,6 @@ IDs, pricing, limits: `client.models.list()` or the live docs in `shared/live-so
 ## Auth
 Unset `ANTHROPIC_API_KEY` ≠ no credentials. Run `ant auth status`; SDK/`ant` pick up profiles. Raw curl: `ant auth print-credentials --access-token` + `anthropic-beta: oauth-2025-04-20`. Only then suggest `ant auth login`. Details: `shared/anthropic-cli.md`.
 
-## Language
-Detect from project files → `python/`, `typescript/` (also JS), `java/` (Kotlin, Scala), `go/`, `ruby/`, `csharp/`, `php/`, `curl/`. Ambiguous → ask; unknown → Python; unsupported → `curl/`. Always read `{lang}/claude-api/README.md` first.
-
 ## Surface
 Simplest tier that works: single call → workflow (API + tools) → agent. Agent only if multi-step, worth the cost, viable, recoverable.
 - Own loop / Tool Runner (`client.beta.messages.tool_runner`): Claude API + tools.
@@ -46,19 +43,21 @@ Simplest tier that works: single call → workflow (API + tools) → agent. Agen
 |---|---|
 | `migrate` | `shared/model-migration.md` (confirm scope first) |
 | `prompt-audit` | `shared/prompt-audit.md` |
-| `upgrade` | `{lang}/claude-api/sdk-upgrade.md` |
+| `upgrade` | Python: `python/claude-api/sdk-upgrade.md`. Other SDKs: official SDK changelog via `shared/live-sources.md` |
 | `cost-optimize` | `shared/cost-optimization.md` |
 | `build-eval` | `shared/evals/build-eval.md` |
 | `hillclimb` | `shared/evals/eval-hillclimb.md` |
 | `preserved-thinking-migration` | `shared/preserved-thinking-migration.md` |
 | `managed-agents-onboard [quickstart\|url]` | `shared/managed-agents-onboarding*.md`, `shared/managed-agents-quickstarts/` |
 
-## Task → files
-- Streaming/chat: `{lang}/claude-api/streaming.md`
-- Tools/agents: `shared/tool-use-concepts.md`, `{lang}/claude-api/tool-use.md`, `shared/agent-design.md`
-- Batches: `{lang}/claude-api/batches.md` · Files: `{lang}/claude-api/files-api.md`
-- Caching: `shared/prompt-caching.md` (verify `usage.cache_read_input_tokens`)
-- Token counts: `shared/token-counting.md` (`messages.count_tokens`, never tiktoken)
-- Thinking, effort, caching, fast mode, platform clients: `shared/quick-reference.md` sections · Cost: `shared/cost-optimization.md` · Platforms: `shared/platform-availability.md`
-- Errors: `shared/error-codes.md` · Admin: `shared/admin-api.md` · Eval check: `shared/evals/eval-audit.md`
-- Latest docs: URLs in `shared/live-sources.md`
+## Topic guides
+- Token counts: `shared/token-counting.md` (`messages.count_tokens`). Caching: `shared/prompt-caching.md`.
+- Tool use: `shared/tool-use-concepts.md`. Agent design: `shared/agent-design.md`.
+- Cost: `shared/cost-optimization.md`. Platforms: `shared/platform-availability.md`.
+- Errors: `shared/error-codes.md`. Admin: `shared/admin-api.md`. Eval check: `shared/evals/eval-audit.md`.
+- Other topics: search headings in `shared/quick-reference.md` and read the matching section only (e.g. “Thinking & Effort”, “Fast Mode”, “Provider Clients”). Current docs: `shared/live-sources.md`.
+
+## SDK examples
+Detect the project language: Python, TypeScript (also JS), Java (Kotlin/Scala), Go, Ruby, C# (`csharp`), PHP. Use Python for an unspecified example; clarify ambiguous project targets.
+- Raw HTTP or unsupported language: matching heading in `curl/examples.md`; hosted agents: `curl/managed-agents.md`.
+- SDK: under `{lang}/claude-api/`, use the matching `streaming.md`, `tool-use.md`, `batches.md` or `files-api.md` if present. For setup or a missing topic, search that SDK’s README for the relevant section, then its official docs if needed.
