@@ -23,7 +23,6 @@ Start with the matching command or topic below. Consult SDK files only when the 
 - Prefill → 400 on all 4.6+ models.
 - Web tools `web_search_20260209`, `web_fetch_20260209`; code execution `code_execution_20260521` → `bash_code_execution_tool_result`.
 - Files/Skills GA: `client.files.*`, `client.skills.*`, no beta header.
-- PHP named args camelCase (`maxTokens`).
 - Third-party platforms: dedicated client (`AnthropicBedrockMantle`, `AnthropicFoundry`, Vertex), not `base_url`.
 
 ## Models
@@ -58,6 +57,6 @@ Simplest tier that works: single call → workflow (API + tools) → agent. Agen
 - Other topics: search headings in `shared/quick-reference.md` and read the matching section only (e.g. “Thinking & Effort”, “Fast Mode”, “Provider Clients”). Current docs: `shared/live-sources.md`.
 
 ## SDK examples
-Detect the project language: Python, TypeScript (also JS), Java (Kotlin/Scala), Go, Ruby, C# (`csharp`), PHP. Use Python for an unspecified example; clarify ambiguous project targets.
+Detect the project language: Python, TypeScript (also JS), Java (Kotlin/Scala), Go. Use Python for an unspecified example; clarify ambiguous project targets.
 - Raw HTTP or unsupported language: matching heading in `curl/examples.md`; hosted agents: `curl/managed-agents.md`.
 - SDK: under `{lang}/claude-api/`, use the matching `streaming.md`, `tool-use.md`, `batches.md` or `files-api.md` if present. For setup or a missing topic, search that SDK’s README for the relevant section, then its official docs if needed.
