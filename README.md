@@ -9,6 +9,28 @@ claude plugin marketplace add mnsaju/best-agent-skills
 claude plugin install best-skills@best-skills
 ```
 
+## Install (Codex)
+
+Codex reads user skills from `~/.codex/skills` (per repo: `.agents/skills`). From the repository root:
+
+```bash
+mkdir -p ~/.codex/skills && cp -R skills/* ~/.codex/skills/ && cp -R agents ~/.codex/
+```
+
+Restart Codex to pick up new skills.
+
+## Install (OpenCode)
+
+OpenCode reads global skills from `~/.config/opencode/skills` (per project: `.opencode/skills`). From the repository root:
+
+```bash
+mkdir -p ~/.config/opencode/skills && cp -R skills/* ~/.config/opencode/skills/ && cp -R agents ~/.config/opencode/
+```
+
+OpenCode also reads `.claude/skills`, so a Claude Code project copy works there too.
+
+## Other agents
+
 For other agents, copy the skills you use into the same skills directory, preserving folder names. For planning and execution, copy these siblings together (Bash, from the repository root, with `agent_skills_dir` set to your agent’s existing skills directory).
 
 ```bash
