@@ -1,6 +1,7 @@
 ---
 name: security-audit
 description: Security guidance and vulnerability review for codebases, APIs, services, CLIs, libraries and daemons. Full audit workflow only on explicit audit/pen-test/comprehensive-review or report requests.
+disable-model-invocation: true
 ---
 # Security Audit
 

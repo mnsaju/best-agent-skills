@@ -26,4 +26,4 @@ description: Use when shipping production code or adding logs, metrics, traces, 
    - Follow one trace end to end.
    - Fire each alert once.
 
-Checklist: `references/shared/observability-checklist.md`. Live incidents go to systematic-debugging, perf tuning to performance-optimization, launch gates to shipping-and-launch.
+Checklist: `references/shared/observability-checklist.md`. Live incidents go to systematic-debugging, perf tuning to performance-optimization, launch gates: suggest `/best-skills:shipping-and-launch`.

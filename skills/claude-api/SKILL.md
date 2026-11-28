@@ -1,13 +1,10 @@
 ---
 name: claude-api
-description: |-
-  Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.
-  TRIGGER — read BEFORE opening the target file; don't skip because it "looks like a one-liner" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).
-  SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).
+description: Use for code or questions involving the Claude API, Anthropic SDKs, Claude models or pricing; skip when another LLM provider is in use.
 license: Complete terms in LICENSE.txt
 ---
 # Claude API
-**Before anything:** any detail not below (model specifics, thinking table, caching, fast mode, task budgets, Bedrock/Vertex/Foundry clients, context editing, server tools, files, citations, batches, admin, WIF, full pitfalls) → read `shared/quick-reference.md`. Never answer API questions from memory; the `{lang}/` files override training priors.
+Never answer API questions from memory. Read the topical file below for the task; `shared/quick-reference.md` (large, the archived full guide) only when no topical file covers it.
 
 ## Rules
 - Non-Anthropic markers in the target (`openai`, `langchain_openai`, `gpt-*`, provider-neutral request) → stop and ask; never inject Anthropic calls into that file.
@@ -22,21 +19,15 @@ license: Complete terms in LICENSE.txt
 - Structured output: `output_config.format` / `client.messages.parse()`; strict tools: `strict: true` on the tool.
 
 ## Current API (stale priors)
-- Opus 5.5 / Sonnet 5.5 / Fable 5.1: thinking can't be disabled (`disabled`, `budget_tokens` → 400; Sonnet 5.5 uses `{type: "between_tools"}`); forced `tool_choice` `any`/`tool` → 400 (use `auto` + instruction + `strict`).
+- Fable, Opus 5.5, Sonnet 5.5: thinking can't be disabled (`disabled`, `budget_tokens` → 400; Sonnet 5.5 uses `{type: "between_tools"}`); forced `tool_choice` `any`/`tool` → 400 (use `auto` + instruction + `strict`).
 - Prefill → 400 on all 4.6+ models.
 - Web tools `web_search_20260209`, `web_fetch_20260209`; code execution `code_execution_20260521` → `bash_code_execution_tool_result`.
 - Files/Skills GA: `client.files.*`, `client.skills.*`, no beta header.
 - PHP named args camelCase (`maxTokens`).
 - Third-party platforms: dedicated client (`AnthropicBedrockMantle`, `AnthropicFoundry`, Vertex), not `base_url`.
 
-## Models (cached; live: Models API)
-| Model | ID | $/1M in/out |
-|---|---|---|
-| Fable 5.1 | `claude-fable-5-1` | 10/50 |
-| Opus 5.5 (default) | `claude-opus-5-5` | 4/20 |
-| Sonnet 5.5 | `claude-sonnet-5-5` | 2/10 |
-| Haiku 5.5 | `claude-haiku-5-5` | 0.10/0.50 |
-All 1M context, 128K output. Older/other IDs and per-model quirks: quick-reference.
+## Models
+IDs, pricing, limits: `client.models.list()` or the live docs in `shared/live-sources.md`; `shared/models.md` may lag. Never quote them from memory.
 
 ## Auth
 Unset `ANTHROPIC_API_KEY` ≠ no credentials. Run `ant auth status`; SDK/`ant` pick up profiles. Raw curl: `ant auth print-credentials --access-token` + `anthropic-beta: oauth-2025-04-20`. Only then suggest `ant auth login`. Details: `shared/anthropic-cli.md`.
@@ -68,5 +59,6 @@ Simplest tier that works: single call → workflow (API + tools) → agent. Agen
 - Batches: `{lang}/claude-api/batches.md` · Files: `{lang}/claude-api/files-api.md`
 - Caching: `shared/prompt-caching.md` (verify `usage.cache_read_input_tokens`)
 - Token counts: `shared/token-counting.md` (`messages.count_tokens`, never tiktoken)
+- Thinking, effort, caching, fast mode, platform clients: `shared/quick-reference.md` sections · Cost: `shared/cost-optimization.md` · Platforms: `shared/platform-availability.md`
 - Errors: `shared/error-codes.md` · Admin: `shared/admin-api.md` · Eval check: `shared/evals/eval-audit.md`
 - Latest docs: URLs in `shared/live-sources.md`

@@ -1,6 +1,7 @@
 ---
 name: constraint-driven-development
 description: Use when a project has no written quality bar, user asks for quality gates/standards, or before autonomous runs - writes CONSTRAINTS.md with enforced checks and guards it from being lowered.
+disable-model-invocation: true
 ---
 # Constraint-Driven Development
 

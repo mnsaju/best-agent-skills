@@ -5,7 +5,7 @@ A curated set of 38 skills for coding agents, taken from six popular repos. When
 ## Install (Claude Code)
 
 ```bash
-claude plugin marketplace add <path-or-git-url-of-this-repo>
+claude plugin marketplace add mnsaju/best-agent-skills
 claude plugin install best-skills@best-skills
 ```
 
@@ -24,7 +24,9 @@ Other agents: copy any `skills/<name>/` folder into your agent's skills director
 | Running in production | performance-optimization, observability-and-instrumentation, ci-cd-and-automation, shipping-and-launch, deprecation-and-migration, documentation-and-adrs | agent-skills |
 | Building for agents | skill-creator, mcp-builder, claude-api | anthropics/skills |
 
-`agents/` contains the reviewer subagents that some agent-skills skills call.
+`agents/` has audit subagents (accessibility, security, tests, web performance). The code reviewer is `skills/requesting-code-review/code-reviewer.md`.
+
+`security-audit`, `shipping-and-launch`, `constraint-driven-development` and `doubt-driven-development` load only when you call them (for example `/best-skills:security-audit`), so their descriptions cost nothing in other sessions.
 
 ## Duplicates removed
 
@@ -53,4 +55,6 @@ Left out on purpose: the document skills (docx, pdf, pptx, xlsx) and the art, br
 | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 |
 | [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | Apache-2.0 |
 
-The full license texts are in `licenses/`. Skills from anthropics/skills also include their own `LICENSE.txt`. Each `SKILL.md` was condensed to its essential steps, commands, thresholds and file pointers to save tokens; reference files, scripts and assets are unchanged. Links that said `superpowers:` now say `best-skills:`, and links to dropped duplicates point at the kept skill. The full original `claude-api` guide is in `skills/claude-api/shared/quick-reference.md`.
+The license texts and notices are in `licenses/`; the Composio notice names the source commit. Skills from anthropics/skills also include their own `LICENSE.txt`.
+
+Changes from the sources: each `SKILL.md` was condensed to its steps, commands, thresholds and file pointers, and some descriptions were reworded so overlapping skills don't trigger together. `superpowers:` links became `best-skills:`, links to dropped skills point at the kept one, and references to slash commands that only exist in the source repos were removed. The two code-reviewer prompts were merged into one (severities Critical / Important / Minor), and `requesting-code-review` now reviews per batch instead of per task. Other reference files, scripts and assets are unchanged. The full original `claude-api` guide is archived in `skills/claude-api/shared/quick-reference.md`.

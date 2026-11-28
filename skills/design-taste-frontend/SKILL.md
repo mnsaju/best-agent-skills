@@ -1,16 +1,6 @@
 ---
 name: design-taste-frontend
-description: >-
-  tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level
-  of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen,
-  equal edges, real photographs and real product UI (licensed stand-in photographs when the client
-  has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt
-  moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet
-  micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this
-  whenever you build, design, redesign, restyle, polish or review a landing page, company,
-  product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or
-  inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says
-  a page looks generic, templated or "AI-made".
+description: Build or restyle company websites and landing pages with a distinctive, non-generic look, using bundled layout, copy and quality-gate scripts.
 hooks:
   Stop:
     - hooks:
@@ -53,13 +43,19 @@ A maker that opens its door is a place. Effects, scenes, loops, counts, CSS grou
 - One object leads hero + ≤2 sections. Client assets get finished slots (`sections-library.md`, client-slots).
 
 ## 3. Assets
-Read `copy.md`, `copy-voice.md`, `system.md`, `layout-v4.md`, `sections.md` before the first page; then the reference for each asset family used: system, motion, cards, photos, icons, diagrams, backgrounds, effects-usage, effects-creative, effects-objects, moments, scenes, perf.
+Read only what the current step needs (`references/<name>.md`):
+| Step | Read |
+|---|---|
+| Copy | `copy.md`; `copy-voice.md` for voice; `copy-registers.md`/`copy-moves.md` only if stuck |
+| Plan / sections | `sections.md`; `layout-v4.md` when composing beyond the dealt hero |
+| Build: head, classes, tokens | `system.md` |
+| An asset family you use | its file: motion, cards, photos, icons, diagrams, backgrounds, effects-usage, effects-creative, effects-objects, moments, scenes, perf |
 
 ## 4. Run
 0. **Stack:** empty folder → copy `<skill>/assets` to `assets`, start from `assets/starter.html`. Existing project → its stack, kit in `public/assets`. Next.js → static export, check with `--root out`.
 1. **Brief:** kind, what's sold, buyer, one main action, real material. Arm the gate first:
    `node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<sold>" --primary "<action>"` (framework: dev URL or `--start dist/index.html --root dist`).
-2. **Copy first** (`copy-voice.md`, `copy-registers.md`, `copy-moves.md`, `copy.md`): h1 names category + buyer/place; one hard fact on screen 1; noun in every heading; buttons verb+object. Invent nothing except a searched brand name (`names.json`) and place hours/prices marked `data-assumed`.
+2. **Copy first** (see §3): h1 names category + buyer/place; one hard fact on screen 1; noun in every heading; buttons verb+object. Invent nothing except a searched brand name (`names.json`) and place hours/prices marked `data-assumed`.
 3. **Plan as screens:** line 1 kind; line 2 the deal + why the palette fits; then per section: id, idea, picture, kind, screens, moments.
 4. **Deal, never choose** (run from project folder):
    ```bash

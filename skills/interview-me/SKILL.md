@@ -1,6 +1,6 @@
 ---
 name: interview-me
-description: Use when an ask lacks who/why/success/constraint, or the user says "interview me" / "grill me" - one question at a time until ~95% confident of intent.
+description: Use only when the user says "interview me" / "grill me" or asks to be questioned about intent - one question at a time until ~95% confident. Design work goes to brainstorming.
 ---
 # Interview Me
 

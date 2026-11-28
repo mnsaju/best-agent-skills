@@ -1,10 +1,11 @@
 ---
 name: doubt-driven-development
 description: Use before committing to a non-trivial decision (branching logic, cross-boundary change, unverifiable invariant, irreversible action) to get a fresh-context adversarial review.
+disable-model-invocation: true
 ---
 # Doubt-Driven Development
 
-Only for non-trivial decisions. Skip mechanical edits, clear instructions, reads, one-liners, or when the user wants speed. Run this from the main session; never add it to a persona's `skills:` (see `references/shared/orchestration-patterns.md`).
+Only for non-trivial decisions. Skip mechanical edits, clear instructions, reads, one-liners, or when the user wants speed. Run this from the main session; never add it to a persona's `skills:`.
 
 1. **CLAIM:** state the decision in 2-3 lines. If you can't, you have a vibe, not a decision.
 2. **EXTRACT:** pull out the smallest reviewable unit: the diff or function, or the proposal plus its constraints. Strip your reasoning but keep the contradicting evidence.

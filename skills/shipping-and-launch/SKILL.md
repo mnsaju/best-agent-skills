@@ -1,6 +1,7 @@
 ---
 name: shipping-and-launch
 description: Use before deploying to production - pre-launch checklist, flags, staged rollout, monitoring, rollback plan.
+disable-model-invocation: true
 ---
 # Shipping and Launch
 

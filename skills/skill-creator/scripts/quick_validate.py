@@ -39,7 +39,10 @@ def validate_skill(skill_path):
         return False, f"Invalid YAML in frontmatter: {e}"
 
     # Define allowed properties
-    ALLOWED_PROPERTIES = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility'}
+    # Portable Agent Skills fields plus Claude Code extensions.
+    ALLOWED_PROPERTIES = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility',
+                          'when_to_use', 'argument-hint', 'arguments', 'disable-model-invocation', 'user-invocable',
+                          'model', 'effort', 'context', 'agent', 'hooks', 'paths', 'shell', 'version'}
 
     # Check for unexpected properties (excluding nested keys under metadata)
     unexpected_keys = set(frontmatter.keys()) - ALLOWED_PROPERTIES
@@ -79,9 +82,12 @@ def validate_skill(skill_path):
         # Check for angle brackets
         if '<' in description or '>' in description:
             return False, "Description cannot contain angle brackets (< or >)"
-        # Check description length (max 1024 characters per spec)
+        # Claude Code truncates description + when_to_use at 1536 chars; the portable spec caps description at 1024.
+        listed = len(description) + len(str(frontmatter.get('when_to_use', '')).strip())
+        if listed > 1536:
+            return False, f"Description + when_to_use is too long ({listed} characters). Maximum is 1536 characters."
         if len(description) > 1024:
-            return False, f"Description is too long ({len(description)} characters). Maximum is 1024 characters."
+            print(f"Warning: description is {len(description)} characters; portable Agent Skills tools cap it at 1024.")
 
     # Validate compatibility field if present (optional)
     compatibility = frontmatter.get('compatibility', '')

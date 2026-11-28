@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: Use with 2+ independent tasks or failures that share no state - one subagent per domain, in parallel.
+description: Use with 2+ independent investigations or failures that share no state and have no written plan - one subagent per domain, in parallel. Plan tasks go to subagent-driven-development.
 ---
 # Dispatching Parallel Agents
 

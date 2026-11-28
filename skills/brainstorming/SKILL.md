@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Use before creative work - new features, components, behavior changes - when what the user wants (or why) isn't fully specified.
+description: Use before building a new feature, component or behavior change - turn the idea into an approved design. For questioning the user about intent only, see interview-me.
 ---
 # Brainstorming
 
