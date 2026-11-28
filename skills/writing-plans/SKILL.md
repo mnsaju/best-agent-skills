@@ -9,7 +9,7 @@ Write for an engineer who has never seen the codebase. Save to `docs/plans/YYYY-
 **Header:** Goal (one sentence), Architecture (2-3 sentences), Tech stack, Spec path, then:
 - **Global constraints:** the spec's project-wide rules, values copied exactly.
 - **Review focus:** the 5 inputs or failure modes most likely to hurt a user that no task tests yet. Each gets a test inside the task that owns that code.
-- Name the chosen executor and use `- [ ]` for steps.
+- Name the recommended executor and use `- [ ]` for steps.
 
 **File map first:** list each file to create or modify and its one job. Group files that change together.
 

@@ -11,6 +11,7 @@ Start with the matching command or topic below. Consult SDK files only when the 
 - Non-Anthropic markers in the target (`openai`, `langchain_openai`, `gpt-*`, provider-neutral request) → stop and ask; never inject Anthropic calls into that file.
 - Code uses the official SDK for the language; raw HTTP only if asked, a shell project, or no SDK. Never mix, never OpenAI-compatible shims.
 - Verify SDK signatures against the language guide. If offline, use the bundled examples and check the code locally.
+- Files over ~20K (most of `shared/`; `model-migration.md` is 340K): `grep -n '^#'` first, then Read only the sections you need (offset/limit).
 
 ## Defaults
 - Model `claude-opus-5-5` unless the user names another. Adaptive thinking `thinking: {type: "adaptive"}`.
@@ -41,7 +42,7 @@ Simplest tier that works: single call → workflow (API + tools) → agent. Agen
 ## Subcommands → read immediately and follow
 | Command | File |
 |---|---|
-| `migrate` | `shared/model-migration.md` (confirm scope first) |
+| `migrate` | `shared/model-migration.md`: intro through Step 1, then only the target model's section and checklist (confirm scope first) |
 | `prompt-audit` | `shared/prompt-audit.md` |
 | `upgrade` | Python: `python/claude-api/sdk-upgrade.md`. Other SDKs: official SDK changelog via `shared/live-sources.md` |
 | `cost-optimize` | `shared/cost-optimization.md` |

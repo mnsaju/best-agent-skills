@@ -1,6 +1,6 @@
 ---
 name: incremental-implementation
-description: Use for a multi-file change with no written plan - build in thin slices, each tested and committed. With a plan file, use executing-plans or subagent-driven-development.
+description: Use for a multi-file change with no written plan - build in thin slices, each tested and committed.
 ---
 # Incremental Implementation
 

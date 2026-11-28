@@ -1,5 +1,6 @@
 {
   "name": "best-skills",
+  "description": "Curated agentic coding skills with duplicates removed",
   "owner": { "name": "best-agent-skills" },
   "plugins": [{ "name": "best-skills", "source": "./", "description": "Curated agentic coding skills" }]
 }

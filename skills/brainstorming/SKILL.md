@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: Use before building a new feature, component or behavior change - turn the idea into an approved design. For questioning the user about intent only, see interview-me.
+description: Use before building a new feature, component or behavior change - turn the idea into an approved design.
 ---
 # Brainstorming
 
@@ -9,7 +9,7 @@ If the request already says everything that matters, just do it and say what you
 **Look first:** read the code and context they referenced until you know how it works today and what the change touches. Never ask what the project already answers, and never reopen settled decisions.
 
 **First message:**
-- *If they gave a spec or a detailed ask* (about 200 words): surface any conflict or cheaper path.
+- *If they gave a spec or a detailed ask*: surface any conflict or cheaper path.
   - If the why is missing, ask one open question.
   - Otherwise ask about the open choice that would most change what gets built, with options, trade-offs and your pick.
   - If nothing is open, propose the short design and ask for approval.

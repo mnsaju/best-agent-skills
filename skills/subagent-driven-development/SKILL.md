@@ -24,10 +24,10 @@ Per task: a fresh implementer subagent, then a task review (spec compliance plus
 - Reviewers: mid-tier at minimum.
 - Fix rounds 4-5: one tier above the stuck implementer.
 
-**Task loop:** never run implementers in parallel. For small edits of the same shape, see `references/batching.md`. Hand over artifacts as files, not pasted text.
+**Task loop:** never run implementers in parallel. For small edits of the same shape, see `references/batching.md`. Hand over artifacts and templates as files, not pasted text: the prompt is `Read <this skill's dir>/<template>.md and follow its prompt block, with:` plus each placeholder's value. Set the description and model yourself.
 1. **Dispatch the implementer:**
    - Record BASE (`git rev-parse HEAD`), then run `bash scripts/task-brief PLAN_FILE N`.
-   - The prompt (`implementer-prompt.md`) contains: where the task fits, the brief path ("your requirements, exact values verbatim"), interfaces from earlier tasks, your resolution of any ambiguity, and the report path `task-N-report.md`.
+   - Values for `implementer-prompt.md`: task name, working directory, where the task fits, the brief path ("your requirements, exact values verbatim"), interfaces from earlier tasks, your resolution of any ambiguity, and the report path `task-N-report.md`.
    - Paste no prior history. Implementers never spawn subagents.
    - Record the agent id, because fix rounds 1-3 resume it.
 2. **Report:**

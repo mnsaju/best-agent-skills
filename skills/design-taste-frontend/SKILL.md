@@ -43,7 +43,7 @@ A maker that opens its door is a place. Effects, scenes, loops, counts, CSS grou
 - One object leads hero + ≤2 sections. Client assets get finished slots (`sections-library.md`, client-slots).
 
 ## 3. Assets
-Read only what the current step needs (`references/<name>.md`):
+Read only what the current step needs (`references/<name>.md`). For files over ~20K (sections-library, sections, photos, cards, layout-v4, effects-objects), `grep -n '^##'` first and read only the sections you need:
 | Step | Read |
 |---|---|
 | Copy | `copy.md`; `copy-voice.md` for voice; `copy-registers.md`/`copy-moves.md` only if stuck |
